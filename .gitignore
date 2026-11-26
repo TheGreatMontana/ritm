@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules
+dist
+*.tsbuildinfo
+
+# Environment variables & API keys (never commit secrets)
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*secrets*.json
+.dev.vars
+
+# Supabase CLI local state & secrets
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

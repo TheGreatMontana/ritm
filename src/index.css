@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F1EE;
+  --border-subtle: #E8E8E4;
+  --border-strong: #D7D7D0;
+  --text-primary: #1C1C1A;
+  --text-secondary: #6B6B66;
+  --text-muted: #989892;
+  --accent: #3B6E5C;
+  --accent-hover: #2F594A;
+  --accent-soft: #EEF4F1;
+  --accent-border: #C9DDD4;
+  --warn-soft: #FDF6E9;
+  --warn-text: #9C6615;
+  --danger-soft: #FBEFEE;
+  --danger-text: #A84432;
+}
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Restrained Apple Health / Things 3 micro-animations */
+.ring-stroke-transition {
+  transition: stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.82);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 180ms ease-out both;
+}
+
+.animate-modal-in {
+  animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-pop {
+  animation: checkPop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-stroke-transition {
+    transition: none;
+  }
+  .animate-tab-enter,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-check-pop {
+    animation: none;
+  }
+}
